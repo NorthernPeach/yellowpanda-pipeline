@@ -19,6 +19,9 @@ scripts/
 
 assets/
   script_02_hen.json     # Sample script data (grammar video)
+  media/
+    panda_scene_study.jpg  # Panda Laoshi base reference (static scene image)
+    panda_walk_talk.mp4    # Panda Laoshi walking/talking loop (animated background)
 
 docs/
   scripts_batch1.md          # 3 sample scripts (vocab / grammar / idiom)
@@ -44,7 +47,19 @@ pip install edge-tts
 python3 scripts/build_video.py \
   --script assets/script_02_hen.json \
   --out output/my_video.mp4 \
-  --bg-image assets/panda_scene.png   # optional: still image or looping video clip
+  --bg-image assets/media/panda_walk_talk.mp4   # optional: still image or looping video clip
+```
+
+Try the bundled sample media directly:
+
+```bash
+# Static scene background
+python3 scripts/build_video.py --script assets/script_02_hen.json \
+  --out output/demo_static.mp4 --bg-image assets/media/panda_scene_study.jpg
+
+# Looping animated background (panda walks, turns, talks)
+python3 scripts/build_video.py --script assets/script_02_hen.json \
+  --out output/demo_animated.mp4 --bg-image assets/media/panda_walk_talk.mp4
 ```
 
 If `--bg-image` is omitted, a solid-color placeholder background is used.
